@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perpustakaan Digital 3D - SkyLibrary</title>
+    <!-- Google Fonts: Fredoka & Plus Jakarta Sans untuk nuansa 3D Playful & Modern -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --sky-bg-light: #e0f2fe;
+            --sky-bg-main: #bae6fd;
+            --sky-primary: #0284c7;
+            --sky-dark: #0369a1;
+            
+            /* Warna-warni Fitur 3D */
+            --color-coral: #ff6b6b;
+            --color-coral-shadow: #c92a2a;
+            --color-mint: #20c997;
+            --color-mint-shadow: #099268;
+            --color-amber: #fcc419;
+            --color-amber-shadow: #e67700;
+            --color-purple: #845ef7;
+            --color-purple-shadow: #5f3dc4;
+            --color-pink: #f06595;
+            --color-pink-shadow: #a61e4d;
+            
+            --card-white: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #7dd3fc 50%, #bae6fd 100%);
+            min-height: 100vh;
+            color: var(--text-main);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Dekorasi Awan & Gelembung 3D di Latar Belakang */
+        .bg-shape {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(2px);
+            z-index: -1;
+            animation: float 8s ease-in-out infinite;
+        }
+        .shape-1 {
+            width: 300px; height: 300px;
+            background: radial-gradient(circle at 30% 30%, #ffffff, #38bdf8);
+            top: -50px; left: -80px;
+            box-shadow: inset -10px -10px 25px rgba(2, 132, 199, 0.3);
+        }
+        .shape-2 {
+            width: 220px; height: 220px;
+            background: radial-gradient(circle at 30% 30%, #fef08a, #f59e0b);
+            bottom: 40px; right: -40px;
+            animation-delay: 2s;
+            box-shadow: inset -10px -10px 25px rgba(180, 83, 9, 0.3);
+        }
+        .shape-3 {
+            width: 150px; height: 150px;
+            background: radial-gradient(circle at 30% 30%, #fbcfe8, #ec4899);
+            top: 40%; right: 10%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        /* Container Utama */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header / Navbar 3D Claymorphism */
+        header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            padding: 18px 30px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 
+                0 12px 24px rgba(2, 132, 199, 0.15),
+                inset 0 -6px 0 rgba(186, 230, 253, 0.8),
+                inset 0 4px 8px #ffffff;
+            margin-bottom: 30px;
+            border: 2px solid #ffffff;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-3d {
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(145deg, #38bdf8, #0284c7);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: 
+                0 6px 0 #0369a1,
+                0 12px 20px rgba(2, 132, 199, 0.35);
+            transform: rotate(-5deg);
+            transition: transform 0.3s ease;
+        }
+
+        .brand:hover .logo-3d {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .brand h1 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.6rem;
+            color: var(--sky-dark);
+            letter-spacing: 0.5px;
+        }
+
+        .brand span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* Menu Navigasi Warna-Warni 3D */
+        .nav-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn-3d {
+            border: none;
+            padding: 12px 20px;
+            border-radius: 16px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.95rem;
+            color: white;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.15s ease;
+            text-decoration: none;
+            position: relative;
+            top: 0;
+        }
+
+        .btn-3d:active {
+            top: 5px;
+            box-shadow: 0 1px 0 rgba(0,0,0,0.2) !important;
+        }
+
+        .btn-sky {
+            background: linear-gradient(145deg, #38bdf8, #0284c7);
+            box-shadow: 0 5px 0 #0369a1, 0 8px 15px rgba(2, 132, 199, 0.3);
+        }
+        .btn-coral {
+            background: linear-gradient(145deg, #ff8787, var(--color-coral));
+            box-shadow: 0 5px 0 var(--color-coral-shadow), 0 8px 15px rgba(255, 107, 107, 0.3);
+        }
+        .btn-mint {
+            background: linear-gradient(145deg, #38d9a9, var(--color-mint));
+            box-shadow: 0 5px 0 var(--color-mint-shadow), 0 8px 15px rgba(32, 201, 151, 0.3);
+        }
+        .btn-amber {
+            background: linear-gradient(145deg, #ffd43b, var(--color-amber));
+            color: #422006;
+            box-shadow: 0 5px 0 var(--color-amber-shadow), 0 8px 15px rgba(252, 196, 25, 0.3);
+        }
+        .btn-purple {
+            background: linear-gradient(145deg, #9775fa, var(--color-purple));
+            box-shadow: 0 5px 0 var(--color-purple-shadow), 0 8px 15px rgba(132, 94, 247, 0.3);
+        }
+
+        /* Kartu Statistik 3D */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 24px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 
+                0 10px 20px rgba(2, 132, 199, 0.12),
+                inset 0 -6px 0 #e2e8f0;
+            border: 2px solid #ffffff;
+            transition: transform 0.25s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .stat-info h3 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.7rem;
+            line-height: 1.1;
+        }
+
+        .stat-info p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* Section Konten Utama */
+        .section-panel {
+            display: none;
+            animation: fadeIn 0.35s ease;
+        }
+        .section-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Search & Filter Bar 3D */
+        .filter-bar {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 18px;
+            border-radius: 22px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 20px rgba(2, 132, 199, 0.1), inset 0 -4px 0 #cbd5e1;
+        }
+
+        .input-3d {
+            flex: 1;
+            min-width: 220px;
+            padding: 12px 18px;
+            border-radius: 14px;
+            border: 2px solid #bae6fd;
+            background: #f8fafc;
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+            box-shadow: inset 0 3px 6px rgba(0,0,0,0.05);
+            transition: border-color 0.2s;
+        }
+
+        .input-3d:focus {
+            border-color: var(--sky-primary);
+            background: #ffffff;
+        }
+
+        /* Grid Katalog Buku 3D */
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .book-card {
+            background: #ffffff;
+            border-radius: 26px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 
+                0 14px 28px rgba(2, 132, 199, 0.14),
+                inset 0 -7px 0 #e2e8f0;
+            border: 2px solid #ffffff;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .book-card:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 
+                0 20px 35px rgba(2, 132, 199, 0.22),
+                inset 0 -7px 0 #bae6fd;
+        }
+
+        /* Efek Sampul Buku 3D */
+        .book-cover-3d {
+            height: 170px;
+            border-radius: 18px;
+            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            position: relative;
+            box-shadow: 
+                -6px 6px 0 rgba(0,0,0,0.12),
+                inset 6px 0 12px rgba(255,255,255,0.35);
+        }
+
+        .book-cover-3d::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: rgba(0,0,0,0.15);
+            border-radius: 2px;
+        }
+
+        .book-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 5px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            background: rgba(255,255,255,0.92);
+            color: var(--text-main);
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+
+        .book-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.15rem;
+            margin-bottom: 4px;
+            color: var(--text-main);
+        }
+
+        .book-author {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .book-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            padding: 8px 12px;
+            background: #f1f5f9;
+            border-radius: 12px;
+        }
+
+        .status-pill {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+        }
+        .status-available { background: #d1fae5; color: #065f46; }
+        .status-borrowed { background: #fee2e2; color: #991b1b; }
+
+        /* Form Tambah Buku & Pinjam 3D */
+        .form-card {
+            background: white;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 28px;
+            box-shadow: 
+                0 15px 30px rgba(2, 132, 199, 0.15),
+                inset 0 -8px 0 #e2e8f0;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            color: var(--sky-dark);
+        }
+
+        /* Tabel Peminjaman 3D */
+        .table-wrapper {
+            background: white;
+            border-radius: 24px;
+            padding: 20px;
+            overflow-x: auto;
+            box-shadow: 0 12px 25px rgba(2, 132, 199, 0.12), inset 0 -6px 0 #e2e8f0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th {
+            background: #e0f2fe;
+            color: var(--sky-dark);
+            font-family: 'Fredoka', sans-serif;
+            text-align: left;
+            padding: 14px;
+        }
+
+        th:first-child { border-radius: 12px 0 0 12px; }
+        th:last-child { border-radius: 0 12px 12px 0; }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.9rem;
+        }
+
+        /* Modal Popup 3D */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 20px;
+        }
+        .modal-overlay.open { display: flex; }
+
+        .modal-box {
+            background: white;
+            border-radius: 28px;
+            padding: 28px;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2), inset 0 -8px 0 #bae6fd;
+            animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.85); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* Toast Notification */
+        #toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #1e293b;
+            color: white;
+            padding: 14px 22px;
+            border-radius: 16px;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 200;
+        }
+        #toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .firebase-badge {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: #fef3c7;
+            color: #92400e;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dekorasi Latar 3D -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
+
+    <div class="container">
+        <!-- HEADER -->
+        <header>
+            <div class="brand">
+                <div class="logo-3d"><i class="fa-solid fa-book-open-reader"></i></div>
+                <div>
+                    <h1>SkyLibrary 3D</h1>
+                    <span>Perpustakaan Digital • <span id="db-status" class="firebase-badge"><i class="fa-solid fa-circle-notch fa-spin"></i> Menghubungkan Firebase...</span></span>
+                </div>
+            </div>
+
+            <!-- MENU WARNA-WARNI 3D -->
+            <nav class="nav-pills">
+                <button class="btn-3d btn-sky" onclick="switchTab('katalog')">
+                    <i class="fa-solid fa-layer-group"></i> Katalog Buku
+                </button>
+                <button class="btn-3d btn-mint" onclick="switchTab('tambah')">
+                    <i class="fa-solid fa-circle-plus"></i> Tambah Buku
+                </button>
+                <button class="btn-3d btn-amber" onclick="switchTab('peminjaman')">
+                    <i class="fa-solid fa-hand-holding-heart"></i> Data Pinjam
+                </button>
+                <button class="btn-3d btn-purple" onclick="seedSampleData()">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Isi Contoh Buku
+                </button>
+            </nav>
+        </header>
+
+        <!-- STATISTIK 3D -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(145deg, #38bdf8, #0284c7); box-shadow: 0 5px 0 #0369a1;">
+                    <i class="fa-solid fa-book"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="stat-total">0</h3>
+                    <p>Total Judul Buku</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(145deg, #38d9a9, #20c997); box-shadow: 0 5px 0 #099268;">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="stat-tersedia">0</h3>
+                    <p>Stok Tersedia</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(145deg, #ff8787, #ff6b6b); box-shadow: 0 5px 0 #c92a2a;">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="stat-dipinjam">0</h3>
+                    <p>Sedang Dipinjam</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(145deg, #9775fa, #845ef7); box-shadow: 0 5px 0 #5f3dc4;">
+                    <i class="fa-solid fa-tags"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="stat-kategori">5</h3>
+                    <p>Kategori Warna</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 1: KATALOG BUKU -->
+        <main id="tab-katalog" class="section-panel active">
+            <div class="filter-bar">
+                <input type="text" id="searchInput" class="input-3d" placeholder="Cari judul buku atau nama penulis..." oninput="renderBooks()">
+                <select id="categoryFilter" class="input-3d" style="max-width: 220px;" onchange="renderBooks()">
+                    <option value="Semua">Semua Kategori</option>
+                    <option value="Teknologi">Teknologi (Biru)</option>
+                    <option value="Sains">Sains (Hijau Mint)</option>
+                    <option value="Fiksi & Novel">Fiksi & Novel (Coral)</option>
+                    <option value="Sejarah">Sejarah (Kuning Amber)</option>
+                    <option value="Bisnis">Bisnis (Ungu)</option>
+                </select>
+            </div>
+
+            <div id="bookGrid" class="book-grid">
+                <!-- Kartu buku dirender lewat JavaScript -->
+            </div>
+        </main>
+
+        <!-- TAB 2: TAMBAH BUKU BARU -->
+        <section id="tab-tambah" class="section-panel">
+            <div class="form-card">
+                <h2 style="font-family: 'Fredoka', sans-serif; color: var(--sky-dark); margin-bottom: 20px;">
+                    <i class="fa-solid fa-book-medical" style="color: var(--color-mint);"></i> Tambah Koleksi Buku Baru
+                </h2>
+                <form id="addBookForm" onsubmit="handleAddBook(event)">
+                    <div class="form-group">
+                        <label>Judul Buku</label>
+                        <input type="text" id="judulBuku" class="input-3d" style="width: 100%;" required placeholder="Contoh: Belajar Algoritma 3D">
+                    </div>
+                    <div class="form-group">
+                        <label>Nama Penulis</label>
+                        <input type="text" id="penulisBuku" class="input-3d" style="width: 100%;" required placeholder="Contoh: Andrea Hirata">
+                    </div>
+                    <div class="form-group">
+                        <label>Kategori (Menentukan Warna Sampul 3D)</label>
+                        <select id="kategoriBuku" class="input-3d" style="width: 100%;">
+                            <option value="Teknologi">Teknologi (Biru Langit)</option>
+                            <option value="Sains">Sains (Hijau Mint)</option>
+                            <option value="Fiksi & Novel">Fiksi & Novel (Merah Coral)</option>
+                            <option value="Sejarah">Sejarah (Kuning Amber)</option>
+                            <option value="Bisnis">Bisnis (Ungu Violet)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Jumlah Stok Buku</label>
+                        <input type="number" id="stokBuku" class="input-3d" style="width: 100%;" min="1" max="100" value="3" required>
+                    </div>
+                    <button type="submit" class="btn-3d btn-mint" style="width: 100%; justify-content: center; font-size: 1.05rem;">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> Simpan ke Firebase
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- TAB 3: DATA PEMINJAMAN -->
+        <section id="tab-peminjaman" class="section-panel">
+            <div class="table-wrapper">
+                <h2 style="font-family: 'Fredoka', sans-serif; color: var(--sky-dark); margin-bottom: 16px;">
+                    <i class="fa-solid fa-clipboard-list" style="color: var(--color-amber-shadow);"></i> Daftar Peminjaman Aktif
+                </h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nama Peminjam</th>
+                            <th>Judul Buku</th>
+                            <th>Tanggal Pinjam</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="loanTableBody">
+                        <!-- Data peminjaman dirender lewat JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- MODAL PINJAM BUKU -->
+    <div id="borrowModal" class="modal-overlay">
+        <div class="modal-box">
+            <h3 style="font-family: 'Fredoka', sans-serif; color: var(--sky-dark); margin-bottom: 8px;">Pinjam Buku</h3>
+            <p id="modalBookTitle" style="font-weight: 700; color: var(--color-coral); margin-bottom: 16px;"></p>
+            <form onsubmit="confirmBorrow(event)">
+                <input type="hidden" id="modalBookId">
+                <div class="form-group">
+                    <label>Nama Lengkap Peminjam</label>
+                    <input type="text" id="borrowerName" class="input-3d" style="width: 100%;" required placeholder="Masukkan nama Anda...">
+                </div>
+                <div class="form-group">
+                    <label>Kelas / Nomor Anggota</label>
+                    <input type="text" id="borrowerId" class="input-3d" style="width: 100%;" required placeholder="Contoh: XII IPA 2 / A-102">
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button type="button" class="btn-3d btn-coral" style="flex:1; justify-content:center;" onclick="closeModal()">Batal</button>
+                    <button type="submit" class="btn-3d btn-sky" style="flex:1; justify-content:center;">Konfirmasi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFIKASI -->
+    <div id="toast">Pesan notifikasi</div>
+
+    <!-- FIREBASE SDK (Modular v10 via CDN) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { 
+            getFirestore, collection, addDoc, onSnapshot, 
+            doc, updateDoc, deleteDoc, increment, serverTimestamp, query, orderBy 
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        // =========================================================================
+        // GANTI KONFIGURASI DI BAWAH INI DENGAN KONFIGURASI FIREBASE PROJECT ANDA
+        // =========================================================================
+        const firebaseConfig = {
+            apiKey: "GANTI_DENGAN_API_KEY_ANDA",
+            authDomain: "GANTI_DENGAN_PROJECT_ID.firebaseapp.com",
+            projectId: "GANTI_DENGAN_PROJECT_ID",
+            storageBucket: "GANTI_DENGAN_PROJECT_ID.appspot.com",
+            messagingSenderId: "GANTI_DENGAN_SENDER_ID",
+            appId: "GANTI_DENGAN_APP_ID"
+        };
+
+        // Inisialisasi Firebase & State Lokal (Fallback jika belum diisi)
+        let db = null;
+        let useLocalFallback = false;
+        let booksData = [];
+        let loansData = [];
+
+        const statusBadge = document.getElementById('db-status');
+
+        try {
+            if (firebaseConfig.apiKey === "GANTI_DENGAN_API_KEY_ANDA") {
+                throw new Error("Config belum diisi");
+            }
+            const app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            statusBadge.innerHTML = `<i class="fa-solid fa-cloud-bolt" style="color:#059669;"></i> Firebase Terhubung`;
+            statusBadge.style.background = "#d1fae5";
+            statusBadge.style.color = "#065f46";
+            listenToFirebase();
+        } catch (err) {
+            useLocalFallback = true;
+            statusBadge.innerHTML = `<i class="fa-solid fa-hard-drive"></i> Mode Demo Lokal (Isi Config Firebase)`;
+            loadLocalFallback();
+        }
+
+        // Warna Sampul 3D Berdasarkan Kategori
+        const categoryStyles = {
+            "Teknologi": { bg: "linear-gradient(145deg, #38bdf8, #0284c7)", icon: "fa-microchip" },
+            "Sains": { bg: "linear-gradient(145deg, #38d9a9, #0ca678)", icon: "fa-flask" },
+            "Fiksi & Novel": { bg: "linear-gradient(145deg, #ff8787, #f03e3e)", icon: "fa-feather-pointed" },
+            "Sejarah": { bg: "linear-gradient(145deg, #ffd43b, #f59f00)", icon: "fa-landmark" },
+            "Bisnis": { bg: "linear-gradient(145deg, #9775fa, #7048e8)", icon: "fa-chart-line" }
+        };
+
+        // Realtime Listener Firestore
+        function listenToFirebase() {
+            const qBooks = query(collection(db, "books"), orderBy("createdAt", "desc"));
+            onSnapshot(qBooks, (snapshot) => {
+                booksData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                window.renderBooks();
+                updateStats();
+            });
+
+            const qLoans = query(collection(db, "loans"), orderBy("borrowedAt", "desc"));
+            onSnapshot(qLoans, (snapshot) => {
+                loansData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                renderLoans();
+                updateStats();
+            });
+        }
+
+        // Fallback Penyimpanan Browser jika Firebase Config belum dipasang
+        function loadLocalFallback() {
+            booksData = JSON.parse(localStorage.getItem('sky_books')) || [];
+            loansData = JSON.parse(localStorage.getItem('sky_loans')) || [];
+            window.renderBooks();
+            renderLoans();
+            updateStats();
+        }
+
+        function saveLocalFallback() {
+            localStorage.setItem('sky_books', JSON.stringify(booksData));
+            localStorage.setItem('sky_loans', JSON.stringify(loansData));
+            window.renderBooks();
+            renderLoans();
+            updateStats();
+        }
+
+        // Update Kartu Statistik
+        function updateStats() {
+            const totalJudul = booksData.length;
+            const totalStok = booksData.reduce((acc, b) => acc + Number(b.stok || 0), 0);
+            const aktifPinjam = loansData.filter(l => l.status === 'Dipinjam').length;
+
+            document.getElementById('stat-total').innerText = totalJudul;
+            document.getElementById('stat-tersedia').innerText = totalStok;
+            document.getElementById('stat-dipinjam').innerText = aktifPinjam;
+        }
+
+        // Render Katalog Buku 3D
+        window.renderBooks = function() {
+            const grid = document.getElementById('bookGrid');
+            const keyword = document.getElementById('searchInput').value.toLowerCase();
+            const catFilter = document.getElementById('categoryFilter').value;
+
+            const filtered = booksData.filter(b => {
+                const matchText = b.judul.toLowerCase().includes(keyword) || b.penulis.toLowerCase().includes(keyword);
+                const matchCat = catFilter === "Semua" || b.kategori === catFilter;
+                return matchText && matchCat;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align:center; padding: 50px; background: rgba(255,255,255,0.8); border-radius: 24px;">
+                        <i class="fa-solid fa-cloud-sun" style="font-size: 48px; color: #0284c7; margin-bottom: 12px;"></i>
+                        <h3 style="font-family: 'Fredoka', sans-serif;">Belum ada buku ditemukan</h3>
+                        <p style="color: #64748b; margin-top: 6px;">Klik tombol <b>"Isi Contoh Buku"</b> di atas atau tambahkan buku baru.</p>
+                    </div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(book => {
+                const style = categoryStyles[book.kategori] || categoryStyles["Teknologi"];
+                const isAvailable = book.stok > 0;
+                return `
+                    <div class="book-card">
+                        <div>
+                            <div class="book-cover-3d" style="background: ${style.bg};">
+                                <span class="book-badge">${book.kategori}</span>
+                                <i class="fa-solid ${style.icon}" style="font-size: 42px; margin-bottom: 10px; filter: drop-shadow(0 4px 4px rgba(0,0,0,0.2));"></i>
+                                <strong style="font-family: 'Fredoka', sans-serif; font-size: 0.95rem; line-height: 1.2;">${book.judul}</strong>
+                            </div>
+                            <h3 class="book-title">${book.judul}</h3>
+                            <p class="book-author"><i class="fa-solid fa-pen-nib"></i> ${book.penulis}</p>
+                        </div>
+                        <div>
+                            <div class="book-meta">
+                                <span>Stok: <b>${book.stok}</b> eks</span>
+                                <span class="status-pill ${isAvailable ? 'status-available' : 'status-borrowed'}">
+                                    ${isAvailable ? 'Tersedia' : 'Habis'}
+                                </span>
+                            </div>
+                            <div style="display: flex; gap: 8px;">
+                                <button class="btn-3d ${isAvailable ? 'btn-sky' : ''}" 
+                                    style="flex: 1; justify-content: center; ${!isAvailable ? 'background:#cbd5e1; color:#64748b; cursor:not-allowed; box-shadow:none;' : ''}"
+                                    ${!isAvailable ? 'disabled' : ''}
+                                    onclick="openBorrowModal('${book.id}', '${book.judul.replace(/'/g, "\\'")}')">
+                                    <i class="fa-solid fa-book-bookmark"></i> Pinjam
+                                </button>
+                                <button class="btn-3d btn-coral" style="padding: 12px 14px;" title="Hapus Buku" onclick="deleteBook('${book.id}')">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        };
+
+        // Tambah Buku Baru
+        window.handleAddBook = async function(e) {
+            e.preventDefault();
+            const newBook = {
+                judul: document.getElementById('judulBuku').value.trim(),
+                penulis: document.getElementById('penulisBuku').value.trim(),
+                kategori: document.getElementById('kategoriBuku').value,
+                stok: parseInt(document.getElementById('stokBuku').value),
+                createdAt: useLocalFallback ? Date.now() : serverTimestamp()
+            };
+
+            if (useLocalFallback) {
+                newBook.id = 'bk_' + Date.now();
+                booksData.unshift(newBook);
+                saveLocalFallback();
+            } else {
+                await addDoc(collection(db, "books"), newBook);
+            }
+
+            e.target.reset();
+            showToast("Buku berhasil ditambahkan ke rak!");
+            switchTab('katalog');
+        };
+
+        // Hapus Buku
+        window.deleteBook = async function(id) {
+            if (!confirm("Hapus buku ini dari perpustakaan?")) return;
+            if (useLocalFallback) {
+                booksData = booksData.filter(b => b.id !== id);
+                saveLocalFallback();
+            } else {
+                await deleteDoc(doc(db, "books", id));
+            }
+            showToast("Buku dihapus.");
+        };
+
+        // Modal Peminjaman
+        window.openBorrowModal = function(id, title) {
+            document.getElementById('modalBookId').value = id;
+            document.getElementById('modalBookTitle').innerText = title;
+            document.getElementById('borrowModal').classList.add('open');
+        };
+
+        window.closeModal = function() {
+            document.getElementById('borrowModal').classList.remove('open');
+        };
+
+        // Konfirmasi Pinjam
+        window.confirmBorrow = async function(e) {
+            e.preventDefault();
+            const bookId = document.getElementById('modalBookId').value;
+            const bookTitle = document.getElementById('modalBookTitle').innerText;
+            const borrowerName = document.getElementById('borrowerName').value.trim();
+            const borrowerId = document.getElementById('borrowerId').value.trim();
+            const today = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+
+            const loanRecord = {
+                bookId,
+                bookTitle,
+                borrower: `${borrowerName} (${borrowerId})`,
+                tanggal: today,
+                status: 'Dipinjam',
+                borrowedAt: useLocalFallback ? Date.now() : serverTimestamp()
+            };
+
+            if (useLocalFallback) {
+                loanRecord.id = 'ln_' + Date.now();
+                loansData.unshift(loanRecord);
+                const target = booksData.find(b => b.id === bookId);
+                if (target && target.stok > 0) target.stok -= 1;
+                saveLocalFallback();
+            } else {
+                await addDoc(collection(db, "loans"), loanRecord);
+                await updateDoc(doc(db, "books", bookId), { stok: increment(-1) });
+            }
+
+            e.target.reset();
+            closeModal();
+            showToast("Peminjaman berhasil dicatat!");
+        };
+
+        // Render Tabel Peminjaman
+        function renderLoans() {
+            const tbody = document.getElementById('loanTableBody');
+            if (loansData.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding: 30px; color:#64748b;">Belum ada riwayat peminjaman buku.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = loansData.map(loan => `
+                <tr>
+                    <td><strong>${loan.borrower}</strong></td>
+                    <td>${loan.bookTitle}</td>
+                    <td>${loan.tanggal}</td>
+                    <td>
+                        <span class="status-pill ${loan.status === 'Dipinjam' ? 'status-borrowed' : 'status-available'}">
+                            ${loan.status}
+                        </span>
+                    </td>
+                    <td>
+                        ${loan.status === 'Dipinjam' 
+                            ? `<button class="btn-3d btn-mint" style="padding: 8px 14px; font-size: 0.8rem;" onclick="returnBook('${loan.id}', '${loan.bookId}')">
+                                <i class="fa-solid fa-rotate-left"></i> Kembalikan
+                               </button>`
+                            : `<span style="color:#059669; font-weight:700;"><i class="fa-solid fa-check-double"></i> Selesai</span>`
+                        }
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Kembalikan Buku
+        window.returnBook = async function(loanId, bookId) {
+            if (useLocalFallback) {
+                const loan = loansData.find(l => l.id === loanId);
+                if (loan) loan.status = 'Dikembalikan';
+                const book = booksData.find(b => b.id === bookId);
+                if (book) book.stok += 1;
+                saveLocalFallback();
+            } else {
+                await updateDoc(doc(db, "loans", loanId), { status: 'Dikembalikan' });
+                await updateDoc(doc(db, "books", bookId), { stok: increment(1) });
+            }
+            showToast("Buku telah dikembalikan & stok bertambah!");
+        };
+
+        // Isi Contoh Data Buku Otomatis
+        window.seedSampleData = async function() {
+            const samples = [
+                { judul: "Arsitektur Cloud & Web Modern", penulis: "Rizky Pratama", kategori: "Teknologi", stok: 5 },
+                { judul: "Jelajah Tata Surya 3D", penulis: "Dr. Sari Wijaya", kategori: "Sains", stok: 4 },
+                { judul: "Laskar Pelangi", penulis: "Andrea Hirata", kategori: "Fiksi & Novel", stok: 3 },
+                { judul: "Sejarah Nusantara Maritim", penulis: "Prof. Nugroho", kategori: "Sejarah", stok: 2 },
+                { judul: "Startup Digital dari Nol", penulis: "Budi Santoso", kategori: "Bisnis", stok: 6 }
+            ];
+
+            for (const item of samples) {
+                if (useLocalFallback) {
+                    booksData.unshift({ ...item, id: 'bk_' + Math.random().toString(36).substr(2, 6), createdAt: Date.now() });
+                } else {
+                    await addDoc(collection(db, "books"), { ...item, createdAt: serverTimestamp() });
+                }
+            }
+            if (useLocalFallback) saveLocalFallback();
+            showToast("5 Contoh buku berhasil ditambahkan!");
+        };
+
+        // Navigasi Tab
+        window.switchTab = function(tabName) {
+            document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById('tab-' + tabName).classList.add('active');
+        };
+
+        // Notifikasi Toast
+        window.showToast = function(msg) {
+            const t = document.getElementById('toast');
+            t.innerText = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3000);
+        };
+    </script>
+</body>
+</html>
